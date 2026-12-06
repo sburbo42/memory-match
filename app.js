@@ -3,12 +3,16 @@ const cards = [...symbols, ...symbols];
 const board = document.getElementById("board");
 const movesDisplay = document.getElementById("moves");
 const message = document.getElementById("message");
+const timerDisplay = document.getElementById("timer");
+const restartBtn = document.getElementById("restart-btn");
 
 let firstCard = null;
 let secondCard = null;
 let lockBoard = false;
 let moves = 0;
 let matches = 0;
+let seconds = 0;
+let timerInterval = null;
 
 function shuffle(array) {
     for (let i = array.length - 1; i > 0; i--) {
@@ -17,6 +21,8 @@ function shuffle(array) {
     }
     return array;
 }
+
+restartBtn.addEventListener("click", restartGame);
 
 function createBoard() {
     shuffle(cards);
@@ -34,6 +40,7 @@ function checkForMatch() {
     if (firstCard.dataset.symbol === secondCard.dataset.symbol) {
         matches++;
         if (matches === symbols.length) {
+            stopTimer();
             message.textContent = `Congratulations! You found all matches in ${moves} moves.`;
         }
         resetTurn();
@@ -55,10 +62,42 @@ function resetTurn() {
     lockBoard = false;
 }
 
+function startTimer() {
+    if (timerInterval) return;
+
+    timerInterval = setInterval(() => {
+        seconds++;
+        timerDisplay.textContent = seconds;
+    }, 1000);
+}
+
+function stopTimer() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+}
+
+function restartGame() {
+    if (lockBoard) return;
+
+    stopTimer();
+    seconds = 0;
+    moves = 0;
+    matches = 0;
+
+    message.textContent = "";
+    timerDisplay.textContent = seconds;
+    movesDisplay.textContent = moves;
+
+    resetTurn();
+    createBoard();
+}
+
 board.addEventListener("click", (event) => {
     const card = event.target.closest(".card");
 
     if (!card || lockBoard || card.classList.contains("flipped")) return;
+
+    startTimer();
 
     card.classList.add("flipped");
 
