@@ -1,4 +1,4 @@
-const symbols = ["🍎", "🍌", "🍇", "🍓", "🍒", "🍍", "🥝", "🍑"];
+const symbols = ["🎢", "🎡", "🎠", "🏰", "🎆", "🎈", "🍿", "🎟️"];
 const cards = [...symbols, ...symbols];
 const board = document.getElementById("board");
 const movesDisplay = document.getElementById("moves");
