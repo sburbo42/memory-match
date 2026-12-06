@@ -22,8 +22,6 @@ function shuffle(array) {
     return array;
 }
 
-restartBtn.addEventListener("click", restartGame);
-
 function createBoard() {
     shuffle(cards);
     board.innerHTML = cards.map(symbol => `
@@ -109,5 +107,7 @@ board.addEventListener("click", (event) => {
     secondCard = card;
     checkForMatch();
 });
+
+restartBtn.addEventListener("click", restartGame);
 
 createBoard();

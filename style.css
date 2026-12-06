@@ -7,13 +7,19 @@
 
 .card {
     height: 100px;
-    background-color: #007BFF;
+    background-color: #113CCF;
     border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 40px;
     cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s, border 0.2s;
+    box-sizing: border-box;
+}
+
+.card:hover {
+    transform: scale(1.05);
 }
 
 .card .symbol {
@@ -22,7 +28,7 @@
 
 .card.flipped {
     background-color: white;
-    border: 2px solid #007BFF;
+    border: 2px solid #113CCF;
 }
 
 .card.flipped .symbol {
@@ -38,4 +44,28 @@
 
 h1, #message {
     text-align: center;
+}
+
+#message {
+    font-size: 24px;
+    font-weight: bold;
+    color: #113CCF;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #BFF5FD;
+    margin: 0 auto;
+    padding: 20px;
+    max-width: 600px;
+}
+
+#restart-btn {
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #113CCF;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
 }
