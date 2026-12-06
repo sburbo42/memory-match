@@ -4,3 +4,38 @@
     gap: 10px;
     justify-content: center;
 }
+
+.card {
+    height: 100px;
+    background-color: #007BFF;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+.card .symbol {
+    visibility: hidden;
+}
+
+.card.flipped {
+    background-color: white;
+    border: 2px solid #007BFF;
+}
+
+.card.flipped .symbol {
+    visibility: visible;
+}
+
+#stats {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+h1, #message {
+    text-align: center;
+}
