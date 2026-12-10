@@ -1,71 +1,83 @@
 #board {
-    display: grid;
-    grid-template-columns: repeat(4, 100px);
-    gap: 10px;
-    justify-content: center;
+  display: grid;
+  gap: 10px;
+  justify-content: center;
+  grid-template-columns: repeat(4, minmax(60px, 100px));
 }
 
 .card {
-    height: 100px;
-    background-color: #113CCF;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 40px;
-    cursor: pointer;
-    transition: transform 0.2s, background-color 0.2s, border 0.2s;
-    box-sizing: border-box;
+  aspect-ratio: 1;
+  background-color: #113ccf;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(24px, 8vw, 40px);
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    background-color 0.2s,
+    border 0.2s;
+  box-sizing: border-box;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+}
+
+.card:focus-visible {
+  outline: 3px solid #ff8c00;
+  outline-offset: 3px;
 }
 
 .card:hover {
-    transform: scale(1.05);
+  transform: scale(1.05);
 }
 
 .card .symbol {
-    visibility: hidden;
+  visibility: hidden;
 }
 
 .card.flipped {
-    background-color: white;
-    border: 2px solid #113CCF;
+  background-color: white;
+  border: 2px solid #113ccf;
 }
 
 .card.flipped .symbol {
-    visibility: visible;
+  visibility: visible;
 }
 
 #stats {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
 }
 
-h1, #message {
-    text-align: center;
+h1,
+#message {
+  text-align: center;
 }
 
 #message {
-    font-size: 24px;
-    font-weight: bold;
-    color: #113CCF;
+  font-size: 24px;
+  font-weight: bold;
+  color: #113ccf;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background-color: #BFF5FD;
-    margin: 0 auto;
-    padding: 20px;
-    max-width: 600px;
+  font-family: Arial, sans-serif;
+  background-color: #bff5fd;
+  margin: 0 auto;
+  padding: 20px;
+  max-width: 600px;
 }
 
 #restart-btn {
-    padding: 10px 20px;
-    font-size: 16px;
-    background-color: #113CCF;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: #113ccf;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
 }

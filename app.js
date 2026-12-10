@@ -25,9 +25,9 @@ function shuffle(array) {
 function createBoard() {
     shuffle(cards);
     board.innerHTML = cards.map(symbol => `
-        <div class="card" data-symbol="${symbol}">
-            <span class="symbol">${symbol}</span>
-        </div>
+        <button class="card" data-symbol="${symbol}">
+        <span class="symbol">${symbol}</span>
+        </button>
         `).join("");
 }
 

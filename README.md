@@ -13,6 +13,8 @@ A memory card matching game built with HTML, CSS, and JavaScript.
 - Move counter and timer that starts on your first click
 - Win message showing your total moves
 - Restart button for a fresh, reshuffled board
+- Responsive board that fits phone screens
+- Keyboard accessible: Tab between cards and press Enter to flip
 
 ## Built With
 
@@ -32,6 +34,5 @@ The cards are shuffled with the Fisher-Yates algorithm, then added to the page w
 
 ## Future Improvements
 
-- Mobile-friendly layout
 - Difficulty levels with more cards
 - Custom card artwork
